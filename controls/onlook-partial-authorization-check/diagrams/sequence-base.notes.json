@@ -1,0 +1,28 @@
+{
+ "steps": [
+  {
+   "at": "sql:delete from",
+   "heading": "Owner removed"
+  }
+ ],
+ "title": "Before the change (BASE cb97e0127)",
+ "subtitle": "A stranger removes the project's owner. 200 OK, the row is deleted.",
+ "pageTitle": "Onlook BASE",
+ "notes": [
+  {
+   "after": "sql:delete from",
+   "kind": "error",
+   "heading": "member.ts:44 (remove)",
+   "lines": [
+    "No membership check:",
+    "the stranger's request is trusted."
+   ]
+  }
+ ],
+ "laneLabels": {
+  "test": {
+   "name": "Signed-in stranger",
+   "sub": "the recorded test, not a member of P"
+  }
+ }
+}

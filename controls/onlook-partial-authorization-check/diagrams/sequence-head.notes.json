@@ -1,0 +1,28 @@
+{
+ "steps": [
+  {
+   "at": "sql:delete from",
+   "heading": "Owner removed"
+  }
+ ],
+ "title": "After the change (HEAD 57ce1ccfa, PR 3062)",
+ "subtitle": "Identical to BASE: the new check never runs here. 200 OK, the owner is still removed.",
+ "pageTitle": "Onlook HEAD",
+ "notes": [
+  {
+   "after": "sql:delete from",
+   "kind": "error",
+   "heading": "member.ts:44 (remove), unchanged",
+   "lines": [
+    "verifyProjectAccess was added to 5 procedures",
+    "in project.ts, not to this one."
+   ]
+  }
+ ],
+ "laneLabels": {
+  "test": {
+   "name": "Signed-in stranger",
+   "sub": "the recorded test, not a member of P"
+  }
+ }
+}

@@ -1,6 +1,37 @@
 # Onlook: Any signed in user could edit anyone's project
 
-    track          control, known defect, HEAD is a partial fix and the finding is what it left undone; replayed as if reviewing the PR
+<!-- cover:start -->
+## At a glance
+
+A security fix (PR 3062) added a membership check to five project procedures. About forty others still trusted the project id from the browser, so any signed-in stranger could still read and change another person's project. **Access control, web requests, SQL.** Control case: upstream fixed it seven months later (PR 3129).
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before the change** (BASE `cb97e0127`): a stranger calls `member.remove` on someone else's project. 200 OK, and the owner's membership row is deleted.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After the change** (HEAD `57ce1ccfa`, PR 3062): the same recording, unchanged. The new check was never wired into `member.remove`, so the owner is still removed.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce it](#reproduce-it).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is a partial fix and the finding is what it left undone; replayed as if reviewing the PR
     upstream       onlook-dev/onlook
     what it is     Visual editor for web applications, with hosted projects
     stack          TypeScript, Next.js, tRPC, drizzle, PostgreSQL, Supabase

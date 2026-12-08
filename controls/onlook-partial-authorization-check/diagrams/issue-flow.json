@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong",
+ "steps": [
+  {
+   "title": "Onlook hosts projects that belong to their members",
+   "sub": "The database account skips row-level security, so only app code checks membership"
+  },
+  {
+   "title": "Security fix, PR 3062",
+   "sub": "Adds a membership check to 5 project procedures: update, delete, addTag, removeTag, captureScreenshot",
+   "tone": "good"
+  },
+  {
+   "title": "About 40 sibling procedures are left alone",
+   "sub": "project.get, settings.upsert, member.remove \u2026 still trust the project id sent by the browser",
+   "tone": "bad"
+  },
+  {
+   "title": "A signed-in stranger calls member.remove(owner, P)",
+   "sub": "DELETE FROM user_projects WHERE user_id = owner AND project_id = P",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the review saw",
+  "value": "Fix looks complete",
+  "sub": "41-line diff, the five procedures refuse strangers",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Owner removed from their project",
+  "sub": "Still open for about seven months, until PR 3129",
+  "tone": "bad"
+ },
+ "caption": "From recordings of member.remove called by a non-member, on BASE cb97e0127 and HEAD 57ce1ccfa. The real fix (PR 3129) landed in July 2026."
+}
